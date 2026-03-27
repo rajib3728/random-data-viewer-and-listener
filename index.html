@@ -1,0 +1,237 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Random Data Viewer & Listener</title>
+  <style>
+    /* Reset defaults */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      line-height: 1.6;
+      background: #f9fafc;
+      color: #333;
+      transition: background-color 0.4s ease, color 0.4s ease;
+    }
+
+    /* Navigation bar */
+    nav {
+      background: #007acc;
+      padding: 0.8rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    nav ul li { margin: 0 1rem; }
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+    nav ul li a:hover { color: #e6f0ff; }
+
+    /* Dark Mode Toggle Button */
+    #darkModeToggle {
+      background: transparent;
+      border: 1px solid white;
+      color: white;
+      padding: 0.4rem 0.8rem;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s, color 0.3s;
+    }
+    #darkModeToggle:hover { background: rgba(255, 255, 255, 0.1); }
+
+    /* Header */
+    header {
+      text-align: center;
+      padding: 2rem;
+      background: linear-gradient(135deg, #4a90e2, #007acc);
+      color: white;
+      transition: background-color 0.4s ease, color 0.4s ease;
+    }
+    header img { margin-bottom: 1rem; max-width: 100%; height: auto; }
+    header h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+    header p { font-size: 1.2rem; margin-bottom: 1rem; }
+
+    .github-btn, .download-btn {
+      display: inline-block;
+      padding: 0.8rem 1.5rem;
+      margin: 0.5rem;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: bold;
+      transition: background 0.3s, transform 0.2s;
+    }
+    .github-btn {
+      background: white; color: #007acc;
+    }
+    .github-btn:hover {
+      background: #e6f0ff; transform: scale(1.05);
+    }
+    .download-btn {
+      background: #28a745; color: white;
+    }
+    .download-btn:hover {
+      background: #218838; transform: scale(1.05);
+    }
+
+    /* Sections */
+    section {
+      padding: 2rem;
+      max-width: 900px;
+      margin: auto;
+      transition: background-color 0.4s ease, color 0.4s ease;
+    }
+    section h2 { margin-bottom: 1rem; color: #007acc; }
+    ul { list-style: disc; margin-left: 1.5rem; }
+
+    /* Code block */
+    pre {
+      background: #272822;
+      color: #f8f8f2;
+      padding: 1rem;
+      border-radius: 5px;
+      overflow-x: auto;
+      transition: background-color 0.4s ease, color 0.4s ease;
+    }
+
+    /* Gallery */
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .gallery img {
+      max-width: 280px;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .gallery img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background: #007acc;
+      color: white;
+      margin-top: 2rem;
+      transition: background-color 0.4s ease, color 0.4s ease;
+    }
+
+    /* Back to Top button */
+    #backToTop {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #007acc;
+      color: white;
+      border: none;
+      padding: 0.8rem 1rem;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1rem;
+      display: none;
+      transition: opacity 0.3s, background 0.3s;
+      z-index: 1000;
+    }
+    #backToTop:hover { background: #005fa3; }
+
+    /* Dark Mode */
+    body.dark-mode { background: #121212; color: #e0e0e0; }
+    body.dark-mode header {
+      background: linear-gradient(135deg, #222, #444);
+      color: #f0f0f0;
+    }
+    body.dark-mode nav { background: #333; }
+    body.dark-mode nav ul li a { color: #f0f0f0; }
+    body.dark-mode nav ul li a:hover { color: #4a90e2; }
+    body.dark-mode pre { background: #1e1e1e; color: #cfcfcf; }
+    body.dark-mode footer { background: #222; color: #aaa; }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      header h1 { font-size: 2rem; }
+      header p { font-size: 1rem; }
+      nav ul { flex-direction: column; align-items: center; }
+      nav ul li { margin: 0.5rem 0; }
+      .gallery img { max-width: 100%; }
+    }
+    @media (max-width: 480px) {
+      header h1 { font-size: 1.6rem; }
+      header p { font-size: 0.9rem; }
+      pre { font-size: 0.85rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav>
+    <ul>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#install">Installation</a></li>
+      <li><a href="#screenshots">Screenshots</a></li>
+      <li><a href="#about">About</a></li>
+      <li><button id="darkModeToggle">🌙 Dark Mode</button></li>
+    </ul>
+  </nav>
+
+  <!-- Header -->
+  <header>
+    <img src="logo.png" alt="App Logo" height="80">
+    <h1>Random Data Viewer & Listener</h1>
+    <p>View and listen to random data streams with ease.</p>
+    <a href="https://github.com/rajib3728/random-data-viewer-and-listener" class="github-btn">GitHub Repo</a>
+    <a href="https://github.com/rajib3728/random-data-viewer-and-listener/archive/refs/heads/main.zip" class="download-btn">⬇ Download App</a>
+  </header>
+
+  <!-- Features -->
+  <section id="features">
+    <h2>Features</h2>
+    <ul>
+      <li>View CSV and random data</li>
+      <li>Listen to sound linked to data</li>
+      <li>Multiple Python scripts for flexibility</li>
+      <li>Cross-platform support</li>
+    </ul>
+  </section>
+
+  <!-- Installation -->
+  <section id="install">
+    <h2>Installation</h2>
+    <pre>
+git clone https://github.com/rajib3728/random-data-viewer-and-listener.git
+cd random-data-viewer-and-listener
+python main1.py
+    </pre>
+  </section>
+
+  <!-- Screenshots -->
+  <section id="screenshots">
+    <h2>Screenshots & Demos</h2>
+    <div class="gallery">
+      <img src="logo.png" alt="Data Viewer Screenshot">
+      <img src="screenshot2.png" alt="Data Listener Screenshot">
+      <img src="screenshot3.png" alt="CSV Table Example">
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <h2>About</h2>
+    <p>Created by Rajib Paul. Licensed under BSD-2
