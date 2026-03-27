@@ -226,8 +226,8 @@ python main1.py
     <h2>Screenshots & Demos</h2>
     <div class="gallery">
       <img src="logo.png" alt="Data Viewer Screenshot">
-      <img src="screenshot2.png" alt="Data Listener Screenshot">
-      <img src="screenshot3.png" alt="CSV Table Example">
+      <img src="Screenshot (8).png" alt="Data Listener Screenshot">
+      <img src="Screenshot (8).png" alt="CSV Table Example">
     </div>
   </section>
 
@@ -235,3 +235,24 @@ python main1.py
   <section id="about">
     <h2>About</h2>
     <p>Created by Rajib Paul. Licensed under BSD-2
+       </p>
+  </section>
+  <script>
+  const backToTopBtn = document.getElementById("backToTop");
+
+  // Show button when scrolling down
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > 300) {
+      backToTopBtn.style.display = "block";
+    } else {
+      backToTopBtn.style.display = "none";
+    }
+  });
+
+  // Smooth scroll to top
+  backToTopBtn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+</script>
+</body>
+</html>
